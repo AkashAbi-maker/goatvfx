@@ -408,7 +408,9 @@ const triggerWebPull = useCallback(() => {
           A NEW DIMENSION OF VISUAL EFFECTS
         </p>
 
-        <img className="intro-logo-overlay" src="/images/logo-overlay.png" alt="The Goat VFX" />
+        <span className="intro-logo-visibility">
+          <img className="intro-logo-overlay" src="/images/logo-overlay.png" alt="The Goat VFX" />
+        </span>
 
         <p className="intro-tagline">
           BEYOND REALITY. BEYOND IMAGINATION.
@@ -3234,7 +3236,34 @@ function Section06({ onBack, onNext, isHidden = false, animationsEnabled }: { on
                     <span className="section-06-factor-dot">{factor.number}</span>
                   </button>
                   <div className="section-06-stage-sequence" aria-label={`${factor.title} workflow`}>
-                    {factor.stages.map((stage) => <div className="section-06-stage-group" key={stage.label}><div className="section-06-stage-thumb"><img src={stage.image} alt={stage.label} loading="lazy" /></div><span className="section-06-stage-label">{stage.label}</span></div>)}
+                    {factor.stages.map((stage) => (
+                      <div className="section-06-stage-group" key={stage.label}>
+                        <div className="section-06-stage-thumb">
+                          <img src={stage.image} alt={stage.label} loading="lazy" />
+                          {stage.image === "/images/warrior-vfx-compositing.webp" && (
+                            <img
+                              className="section-06-stage-logo-overlay"
+                              src="/images/ds-overlay.png?v=2"
+                              alt=""
+                              aria-hidden="true"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          {stage.image === "/images/environment-3d-workflow.webp" && (
+                            <img
+                              className="section-06-stage-environment-overlay"
+                              src="/images/see.png"
+                              alt=""
+                              aria-hidden="true"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                        </div>
+                        <span className="section-06-stage-label">{stage.label}</span>
+                      </div>
+                    ))}
                     <div className="section-06-factor-copy"><h2>{factor.title}</h2><span className="section-06-factor-rule" /><p>{factor.description}</p></div>
                   </div>
                   <div className="section-06-showcase-media">
