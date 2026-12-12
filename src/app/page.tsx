@@ -1123,10 +1123,24 @@ const handleRingSelect = (index: number) => {
   const [selectedUniverse, setSelectedUniverse] = useState<number | null>(null);
   const section04BackgroundRef = useRef<HTMLVideoElement>(null);
   const introVideoRef = useRef<HTMLVideoElement>(null);
+  const section05IntroPreloadRef = useRef<HTMLVideoElement | null>(null);
   const introFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const introSafetyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const introFadeStartedRef = useRef(false);
   const lastIntroRequestRef = useRef(false);
+
+  // Warm the next section's intro while the user is in Section 04 so it can
+  // begin immediately after NEXT instead of waiting for the video request.
+  useEffect(() => {
+    if (section05IntroPreloadRef.current) return;
+
+    const preloadVideo = document.createElement("video");
+    preloadVideo.preload = "auto";
+    preloadVideo.muted = true;
+    preloadVideo.src = "/videos/section5-intro.720p.mp4";
+    preloadVideo.load();
+    section05IntroPreloadRef.current = preloadVideo;
+  }, []);
 
   // Keep the heavy looping background idle while the full-screen intro is
   // playing. It is started only after the intro has completed or been skipped.
@@ -2427,7 +2441,7 @@ function Section05({ onBack, onNext, animationsEnabled, isHidden = false }: { on
             className="section-05-intro-video"
             src="/videos/section5-intro.720p.mp4"
             playsInline
-            preload="none"
+            preload="auto"
             onEnded={finishIntro}
             onError={() => {
               console.error("Could not load /videos/section5-intro.mp4");
