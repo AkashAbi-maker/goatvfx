@@ -16788,3 +16788,25 @@ img[src*='.gif'] {
   }
 }
 
+/* Keep full-screen cinematic video surfaces filled across screen ratios. */
+.cinematic-intro > .intro-video,
+.cinematic-intro > .intro-loop-video,
+.our-work-section > .our-work-background-video,
+.section-03 > .section-03-background-video,
+.section-03-intro-screen > .section-03-intro-video,
+.section-04 > .section-04-background,
+.section-04-intro > .section-04-intro-video,
+section.section-05 > .section-05-background,
+.section-05-intro-layer > .section-05-intro-video,
+.section-051-pro > .section-051-background,
+.section-051-intro-layer > .section-051-intro-video,
+#section-06 .section-06-intro-video,
+.section-07-domain > .section-07-background-video,
+.section-07-intro-layer > .section-07-intro-video,
+.section-08-contact > .section-08-background-video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+}
+
