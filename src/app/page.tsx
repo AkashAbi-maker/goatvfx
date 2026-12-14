@@ -560,7 +560,7 @@ function OurWorkSection({ onBack, onNext, isLeaving, isEntering, isHidden }: { o
       <div className="our-work-dark-overlay" />
 
       <img
-        src="/images/spider_man_no_way_home_title_png__by_bennibarra_dg03w7f.png"
+        src="/images/spider-man-no-way-home-logo.webp"
         alt="Spider-Man: No Way Home"
         className="our-work-spiderman-title-overlay"
       />
@@ -897,7 +897,7 @@ function Section03({ onBack, onNext, isLeaving = false, isHidden = false }: { on
 
     <img
       className="section-03-avengers-logo-overlay"
-      src="/images/avengers_infinity_war_logo_pre_release_2014__by_wesleyvianen_dfv16va.png"
+      src="/images/avengers-infinity-war-logo.webp"
       alt="Avengers: Infinity War"
     />
 
@@ -1404,7 +1404,7 @@ const handleRingSelect = (index: number) => {
 
       <img
         className="section-04-shangchi-logo-overlay"
-        src="/images/shang-chi-logo-overlay.png"
+        src="/images/shang-chi-logo-overlay.webp"
         alt="Shang-Chi and the Legend of the Ten Rings"
       />
 
@@ -2691,7 +2691,7 @@ function Section051({
     { position: "86% 70%", label: "ARMY / FX DETAIL" },
   ];
   const thumbnailSource = activeStage === 4
-    ? "/images/demon-king-vfx-compositing.png"
+    ? "/images/demon-king-vfx-compositing.webp"
     : currentStage.src;
 
   useEffect(() => {
@@ -2906,7 +2906,7 @@ function Section051({
                     <video
                       ref={finalVideoRef}
                       src="/videos/demon-king-final-output.mp4"
-                      poster="/images/demon-king-vfx-compositing.png"
+                      poster="/images/demon-king-vfx-compositing.webp"
                       playsInline
                       preload="metadata"
                       disablePictureInPicture
@@ -3267,7 +3267,7 @@ function Section06({ onBack, onNext, isHidden = false, animationsEnabled }: { on
                           {stage.image === "/images/environment-3d-workflow.webp" && (
                             <img
                               className="section-06-stage-environment-overlay"
-                              src="/images/see.png"
+                              src="/images/see.webp"
                               alt=""
                               aria-hidden="true"
                               loading="lazy"
